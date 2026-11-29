@@ -13,7 +13,7 @@
     - common
 
 - name: Code ausliefern
-  hosts: db:collectors
+  hosts: homelab
   become: true
   roles:
     - code_deploy
