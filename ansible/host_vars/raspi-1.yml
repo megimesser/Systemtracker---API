@@ -1,0 +1,13 @@
+collector_pakete:        # Befehle, die dein main.py aufruft → passende Pakete
+  - procps               # ps, free, uptime
+  - coreutils            # df
+  - curl
+  - git
+
+
+projekt_ordner:
+  - /opt/systemtracker
+  - /opt/systemtracker/logs
+  - /opt/systemtracker/data
+
+begruessung: "Hallo aus hosts_vars/raspi-1"

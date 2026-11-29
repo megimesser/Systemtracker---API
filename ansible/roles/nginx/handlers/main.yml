@@ -1,0 +1,12 @@
+#SPDX-License-Identifier: MIT-0
+---
+
+- name: nginx Konfig testen
+  ansible.builtin.command: nginx -t
+  changed_when: false
+
+- name: nginx neu laden
+  ansible.builtin.service:
+    name: nginx
+    state: reloaded
+# handlers file for roles/nginx

@@ -1,0 +1,31 @@
+- name: Einrichtung Venv für alle Homelabserver
+  hosts: homelab
+  become: true
+  gather_facts: true
+
+  tasks: 
+    - name: Welche Variable gewinnt?
+      ansible.builtin.debug:
+        msg: "{{ begruessung }}"
+    
+    - name: Requierements kopieren
+      ansible.builtin.copy:
+        src:  ../requirements.txt
+        dest:  /home/maximilian/Systemtracker---API/requirements.txt
+    
+    - name: Create Python virtual environment
+      ansible.builtin.command:
+        cmd: python3 -m venv .venv
+        chdir: /home/maximilian/Systemtracker---API
+        creates: /home/maximilian/Systemtracker---API/.venv/bin/activate
+
+    
+    - name: Installiere pip
+      ansible.builtin.command:
+        cmd: .venv/bin/python -m ensurepip --upgrade
+        chdir: /home/maximilian/Systemtracker---API
+
+    - name: Installiere Python Dependencies
+      ansible.builtin.pip:
+        requirements: /home/maximilian/Systemtracker---API/requirements.txt
+        virtualenv: /home/maximilian/Systemtracker---API/.venv

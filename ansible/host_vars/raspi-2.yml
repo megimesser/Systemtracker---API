@@ -1,0 +1,26 @@
+collector_pakete:        # Befehle, die dein main.py aufruft → passende Pakete
+  - procps               # ps, free, uptime
+  - coreutils            # df
+  - curl
+  - git
+
+
+projekt_ordner:
+  - /opt/systemtracker
+  - /opt/systemtracker/logs
+  - /opt/systemtracker/data
+
+
+#nginx
+nginx_src: files/nginx/nginx.conf
+nginx_dest: /etc/nginx/sites-available/nginx.conf
+
+nginx_port: 80
+nginx_server_name: "_"
+nginx_enable_docs: false
+
+nginx_locations:
+  - path: /dashboard
+    upstream: 127.0.0.1:8000
+
+begruessung: "Hallo aus hosts_vars/raspi-2"

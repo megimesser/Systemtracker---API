@@ -1,0 +1,63 @@
+- name: Reverseproxy aufesetzen für den Systemtracker
+  hosts: pi2
+  become: true
+
+  tasks:
+    - name: Nginx installieren
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+      register: nginx_install
+
+    - name: Ergebnis anzeigen
+      ansible.builtin.debug:
+        var: nginx_install
+
+#    - name: Reverseproxy-Konfiguration liegt auf dem Server
+#      copy:
+#        src: files/nginx/nginx.conf
+#        dest: /etc/nginx/sites-available/nginx.conf
+#        owner: root
+#        mode: "0644"
+
+# Über ansible.builtin
+
+    - name: Reverse-Proxy-Konfiguration liegt auf dem Server
+      ansible.builtin.template:                  # TODO
+        src: files/nginx/reverseproxy.conf.j2     # sucht automatisch in templates/
+        dest: /etc/nginx/sites-available/reverseproxy
+        owner: root
+        group: root
+        mode: "0644"
+      notify:
+        - nginx Konfig testen
+        - nginx neu laden
+
+
+
+    - name: Simlink erstellen
+      ansible.builtin.file:
+        src:  /etc/nginx/sites-available/nginx.conf
+        dest: /etc/nginx/sites-enabled/nginx.conf
+        state: link
+        owner: root
+      notify:
+         - nginx Konfig testen
+         - nginx neu laden
+
+ 
+    - name: Start
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+  handlers:
+    - name: nginx Konfig testen
+      ansible.builtin.command: nginx -t
+      changed_when: false
+
+    - name: nginx neu laden
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

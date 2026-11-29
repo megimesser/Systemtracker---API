@@ -1,0 +1,53 @@
+#SPDX-License-Identifier: MIT-0
+---
+
+- name: Nginx installieren
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+  register: nginx_install
+
+- name: Ergebnis anzeigen
+  ansible.builtin.debug:
+    var: nginx_install
+
+#    - name: Reverseproxy-Konfiguration liegt auf dem Server
+#      copy:
+#        src: files/nginx/nginx.conf
+#        dest: /etc/nginx/sites-available/nginx.conf
+#        owner: root
+#        mode: "0644"
+
+# Über ansible.builtin
+
+- name: Reverse-Proxy-Konfiguration liegt auf dem Server
+  ansible.builtin.template:                  # TODO
+    src:  reverseproxy.conf.j2     # sucht automatisch in templates/
+    dest: /etc/nginx/sites-available/reverseproxy
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - nginx Konfig testen
+    - nginx neu laden
+
+
+
+- name: Simlink erstellen
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/reverseproxy
+    dest: /etc/nginx/sites-enabled/reverseproxy
+    state: link
+    owner: root
+  notify:
+      - nginx Konfig testen
+      - nginx neu laden
+
+
+- name: Start
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+
+

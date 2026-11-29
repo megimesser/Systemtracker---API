@@ -1,0 +1,23 @@
+
+---
+- name: Ansible_playbook
+  hosts: homelab
+  #become: true
+  gather_facts: true
+
+  tasks:
+    - name: Host prüfen
+      ansible.builtin.command: hostname
+      register: host_output
+
+    - name: Systemspecs abfragen
+      ansible.builtin.command: uname -a
+      register: system_specs
+
+    - name: Hostname ausgeben
+      ansible.builtin.debug:
+        msg: "{{ host_output.stdout }}"
+
+    - name: Systemspecs ausgeben
+      ansible.builtin.debug:
+        msg: "{{ system_specs.stdout }}"

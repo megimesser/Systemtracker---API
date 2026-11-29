@@ -3,3 +3,8 @@ infra/          export-ignore
 .github/        export-ignore
 .gitattributes  export-ignore
 .gitignore      export-ignore
+.env
+__pycache__/
+*.pyc
+.DS_Store
+data/*.json

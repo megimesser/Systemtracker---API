@@ -1,5 +1,29 @@
-.venv
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Geheimnisse
 .env
-infra
+
+# Laufzeitdaten des Collectors
+data/*.json
+
+# Betriebssystem und Werkzeuge
+.DS_Store
+package-lock.json
+
+# Terraform: Code ja, State und Variablen nein
+infra/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# Ansible
+*.retry
+.vault_pass
+
+# Sonstiges
 /Systemtracker.test.py
-ansible

@@ -1,0 +1,25 @@
+---
+- name: Webserver erstellen
+  hosts: raspi-2
+  become: true
+  roles:
+    - nginx
+  
+- name: Basis - Einrichtung
+  hosts: homelab
+  become: true
+  gather_facts: true
+  roles:
+    - common
+
+- name: Code ausliefern
+  hosts: db:collectors
+  become: true
+  roles:
+    - code_deploy
+
+- name: App-Grundlage (venv)
+  hosts: db:collectors
+  become: true
+  roles:
+    - app_base
