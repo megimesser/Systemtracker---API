@@ -5,25 +5,20 @@
   ansible.builtin.debug:
     msg: "{{ begruessung }}"
 
-- name: Requierements kopieren
-  ansible.builtin.copy:
-    src:  ../requirements.txt
-    dest:  /home/maximilian/Systemtracker---API/requirements.txt
-
 - name: Create Python virtual environment
   ansible.builtin.command:
     cmd: python3 -m venv .venv
-    chdir: /home/maximilian/Systemtracker---API
-    creates: /home/maximilian/Systemtracker---API/.venv/bin/activate
+    chdir: "{{ code_base }}"
+    creates: "{{  code_base }}/.venv/bin/activate"
 
 
 - name: Installiere pip
   ansible.builtin.command:
     cmd: .venv/bin/python -m ensurepip --upgrade
-    chdir: /home/maximilian/Systemtracker---API
+    chdir: "{{ code_base }}"
 
 - name: Installiere Python Dependencies
   ansible.builtin.pip:
-    requirements: /home/maximilian/Systemtracker---API/requirements.txt
-    virtualenv: /home/maximilian/Systemtracker---API/.venv
+    requirements: "{{ code_base }}/requirements.txt"
+    virtualenv: "{{ code_base }}/.venv"
 # tasks file for venv
