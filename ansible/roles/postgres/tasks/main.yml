@@ -1,3 +1,9 @@
 #SPDX-License-Identifier: MIT-0
 ---
+
+
+- name: Docker DB aktivieren
+  ansible.builtin.command:
+    cmd: Docker compose up
+    chdir: "{{ work_dir }}"
 # tasks file for postgres
