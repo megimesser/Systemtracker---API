@@ -29,6 +29,12 @@
   become: true
   roles: 
     - postgres
+
+- name: Collectorjob
+  hosts: collectors
+  become: true
+  roles: 
+    - collector
   
 
   
