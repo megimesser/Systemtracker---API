@@ -1,3 +1,12 @@
 #SPDX-License-Identifier: MIT-0
 ---
+
+- name: Collector Cronjob
+  ansible.builtin.cron:
+    name: "Collector"
+    minute: "10"
+    user: root
+    job: "cd {{ work_dir }} && .venv/bin/python main.py >> /var/log/systemtracker-collector.log 2>&1"
+
+
 # tasks file for collector
