@@ -1,20 +1,26 @@
+
 #SPDX-License-Identifier: MIT-0
 ---
+- name: Postgres-Container starten und auf Healthcheck warten
+  community.docker.docker_compose_v2:
+    project_src: "{{ work_dir }}"
+    state: present
+    wait: true
+    wait_timeout: 60
 
-
-- name: Docker DB aktivieren
-  ansible.builtin.command:
-    cmd: Docker compose up
-    chdir: "{{ work_dir }}"
-
-- name: Warten, bis Postgres Verbindungen annimmt
-  ansible.builtin.wait_for:
-    host: "{{ ansible_host }}"
-    port: 5432
-    timeout: 60
+- name: Retentionjob Datenbank
+  ansible.builtin.cron:
+    name: "Datenbank aufräumen"
+    minute: "0"
+    hour: "2"
+    user: root
+    job: "cd {{ work_dir }} && .venv/bin/python -m Datenbank.cleanup >> /var/log/systemtracker-cleanup.log 2>&1"
 
 - name: Datenbankschema initialisieren
   ansible.builtin.command:
     cmd: "{{ work_dir }}/.venv/bin/python -m Datenbank.init_db"
     chdir: "{{ work_dir }}"
-  changed_when: false
+  register: init_db
+  changed_when: "'created' in init_db.stdout"
+
+

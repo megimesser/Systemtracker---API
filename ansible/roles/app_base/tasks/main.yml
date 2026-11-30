@@ -12,10 +12,10 @@
     creates: "{{  code_base }}/.venv/bin/activate"
 
 
-- name: Installiere pip
-  ansible.builtin.command:
-    cmd: .venv/bin/python -m ensurepip --upgrade
-    chdir: "{{ code_base }}"
+#- name: Installiere pip
+#  ansible.builtin.command:
+#    cmd: .venv/bin/python -m ensurepip --upgrade
+#    chdir: "{{ code_base }}"
 
 - name: Installiere Python Dependencies
   ansible.builtin.pip:

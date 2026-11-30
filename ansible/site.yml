@@ -27,7 +27,8 @@
 - name: DB
   hosts: db
   become: true
-  roles: postgres
+  roles: 
+    - postgres
   
 
   

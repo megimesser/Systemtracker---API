@@ -16,7 +16,7 @@ def verbinden():
     for versuch in range(1, MAX_VERSUCHE + 1):
         try:
             return psycopg2.connect(
-                host="localhost", port=5433,
+                host="192.168.178.30", port=5433,
                 dbname=DATABASE_DB, user=DATABASE_USER, password=DATABASE_PW,
             )
         except psycopg2.OperationalError as error:
