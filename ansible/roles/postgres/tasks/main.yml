@@ -6,4 +6,15 @@
   ansible.builtin.command:
     cmd: Docker compose up
     chdir: "{{ work_dir }}"
-# tasks file for postgres
+
+- name: Warten, bis Postgres Verbindungen annimmt
+  ansible.builtin.wait_for:
+    host: "{{ ansible_host }}"
+    port: 5432
+    timeout: 60
+
+- name: Datenbankschema initialisieren
+  ansible.builtin.command:
+    cmd: "{{ work_dir }}/.venv/bin/python -m Datenbank.init_db"
+    chdir: "{{ work_dir }}"
+  changed_when: false

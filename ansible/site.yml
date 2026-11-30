@@ -23,3 +23,12 @@
   become: true
   roles:
     - app_base
+
+- name: DB
+  hosts: db
+  become: true
+  roles: postgres
+  
+
+  
+

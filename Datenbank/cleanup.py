@@ -7,7 +7,7 @@ from psycopg2 import sql
 
 from config import DATABASE_DB, DATABASE_PW, DATABASE_USER
 
-RETENTION_TAGE = 7
+RETENTION_TAGE = 2
 MAX_VERSUCHE = 5
 TABELLEN = ["temperaturinformation","cpuinformation","dockerinformation","prozessinformation","discinformation","hostinformation","prozessinformation","raminformation","sysinformation"]
 
