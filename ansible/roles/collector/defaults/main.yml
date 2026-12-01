@@ -1,3 +1,4 @@
 #SPDX-License-Identifier: MIT-0
 ---
+work_dir: /opt/systemtracker/src
 # defaults file for collector
