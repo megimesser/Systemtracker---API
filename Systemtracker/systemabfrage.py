@@ -87,31 +87,12 @@ def systemabruf(befehlskette):
             
             
 
-
-
-
-            
-            
-            #print(result.stdout)
-
-            """
-
-            console.print(
-                        Panel.fit(
-                result.stdout,
-                title="💾 Festplatten",
-                border_style="cyan"
-            )
-
-            """
-
-
-            
-
         except subprocess.CalledProcessError as e:
             print(f"Befehl fehlgeschlagen, returncode {e.returncode} : Befehl")
         except FileNotFoundError:
             print("Tool ist auf diesem System nicht installiert")
+
+
 
 
 def systemabruf_pipe(befehlskette_pipe):
@@ -167,13 +148,6 @@ def systemabruf_pipe(befehlskette_pipe):
                     print("test_3")
 
                     
-        
-        #except subprocess.CalledProcessError as e:
-         #   print(f"Befehl fehlgeschlagen, returncode {e.returncode} : Befehl")
-
-
-
-        
 
 
 if __name__ == "__main__":

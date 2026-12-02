@@ -3,7 +3,6 @@ import re
 
 
 def df(lines,path):
-    header = lines[0].split()
 
     entries = []
 
@@ -46,16 +45,8 @@ def host(lines,path):
     with open(path, "w") as f:
         json.dump(entries, f, indent=4)
     
-   
-    
-    
-
-
     print(entries)
        
-
-
-
 
 
 def free(lines,path):
@@ -124,21 +115,23 @@ def docker_ps(lines,path):
 
 
 
-def temp(lines,path):
+def temp(lines, path):
     entries = []
 
     for line in lines:
         parts = line.split()
-        temp = parts[5:]
-                     
+        if not parts:          # leere Zeilen überspringen
+            continue
+
         entries.append({
             "temp": parts[0],
-            })
+        })
 
-    with open(path,"w") as f:
-            json.dump(entries,f,indent=4)
-    
+    with open(path, "w") as f:
+        json.dump(entries, f, indent=4)
 
+
+        
 def journal(lines,path):
     entries = []
 
