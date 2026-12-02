@@ -1,0 +1,10 @@
+[tool.ruff]
+exclude = [".venv", "ansible", "infra"]
+
+[dependency-groups]
+test = ["pytest","pytest-cov","httpx","ruff"]
+
+
+[tool.ruff.lint]
+select = ["E9", "F"]   # Syntaxfehler und echte Fehler (undefinierte Namen, ungenutzte Imports …)
+
