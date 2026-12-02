@@ -1,5 +1,4 @@
 import json
-from config import HOST_DATA
 
 
 def lade_hostname(pfad: str) -> str:

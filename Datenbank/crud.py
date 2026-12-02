@@ -1,9 +1,20 @@
 #from sqlalchemy import select 
+import json
+
+from config import (
+    COUNTER_DATA,
+    CPU_DATA,
+    DISK_DATA,
+    DOCKER_DATA,
+    HOST_DATA,
+    MEM_DATA,
+    RAM_DATA,
+    TEMP_DATA,
+    UPTIME_DATA,
+)
 from Datenbank.db import get_session
 from Datenbank.helper import lade_hostname
-from Datenbank.models import Datentraeger, Ram,Sysinfo,Docker,Temp,Proc,Cpu,Host
-import json
-from config import DISK_DATA,RAM_DATA,UPTIME_DATA,DOCKER_DATA,TEMP_DATA,JOURNAL_DATA,MEM_DATA,CPU_DATA,HOST_DATA,COUNTER_DATA
+from Datenbank.models import Cpu, Datentraeger, Docker, Host, Proc, Ram, Sysinfo, Temp
 
 
 def opener(data):

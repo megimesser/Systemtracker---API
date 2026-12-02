@@ -1,17 +1,16 @@
-from fastapi import FastAPI, Body, Response, status, Request, HTTPException
-from pydantic import BaseModel
-from typing import Optional
-from random import randint
-import psycopg2
-from psycopg2.extras import RealDictCursor
-import time
-from config import DATABASE_PW
-
 # import des jinja2 Frameworks 
 import os
+import time
+from random import randint
+
+import psycopg2
+from fastapi import Body, FastAPI, HTTPException, Request, Response, status
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
+from psycopg2.extras import RealDictCursor
+from pydantic import BaseModel
 
+from config import DATABASE_PW
 
 app = FastAPI()
 
@@ -41,7 +40,7 @@ class Post(BaseModel):
     title: str
     content: str
     published: bool = True
-    rating: Optional[int] = None
+    rating: int | None = None
 
 while True:
     try: 

@@ -1,6 +1,7 @@
 import json
-import os 
+
 from config import DISK_DATA
+
 
 def remover(data):
     try:

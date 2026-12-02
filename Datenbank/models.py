@@ -1,7 +1,9 @@
-from datetime import datetime, timezone
-from sqlalchemy import String, Float, Integer, DateTime, Text, ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column, relationship #TIMESTAMP
-from Datenbank.db import Base 
+from datetime import UTC, datetime
+
+from sqlalchemy import DateTime, Integer, String
+from sqlalchemy.orm import Mapped, mapped_column  #TIMESTAMP
+
+from Datenbank.db import Base
 
 
 class Datentraeger(Base):
@@ -17,7 +19,7 @@ class Datentraeger(Base):
     mounted_on: Mapped[str] = mapped_column(String(300), index = True)
     erfasst_am: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
     )
 
 
@@ -33,7 +35,7 @@ class Ram(Base):
     available: Mapped[str] = mapped_column(String(300), index = True)
     erfasst_am: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
     )
     # oder
     #erfasst_am = Column(TIMESTAMP(timezone=true), nullable = False, server_deafult=text("now()"))
@@ -49,7 +51,7 @@ class Sysinfo(Base):
     load_averages: Mapped[str] = mapped_column(String(300), index = True)
     erfasst_am: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
     )
 
 
@@ -66,7 +68,7 @@ class Docker(Base):
 
     erfasst_am: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
     )
 
 
@@ -78,7 +80,7 @@ class Temp(Base):
     temp: Mapped[str] = mapped_column(String(300), index = True)
     erfasst_am: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
     )
 
 
@@ -92,7 +94,7 @@ class Proc(Base):
     Mem: Mapped[str] = mapped_column(String(300), index = True)
     erfasst_am: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
     )
 
 
@@ -106,7 +108,7 @@ class Cpu(Base):
     CPU: Mapped[str] = mapped_column(String(300), index = True)
     erfasst_am: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
     )
 
 class Host(Base):
@@ -120,7 +122,7 @@ class Host(Base):
     architecture: Mapped[str] = mapped_column(String(300), index = True)
     erfasst_am: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
     )
 
 

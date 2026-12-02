@@ -2,7 +2,6 @@ import json
 import re
 
 
-
 def df(lines,path):
     header = lines[0].split()
 

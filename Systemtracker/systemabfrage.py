@@ -1,11 +1,32 @@
-import subprocess 
+import re
 import shlex
+import subprocess
+
+from config import (
+    CPU_DATA,
+    DISK_DATA,
+    DOCKER_DATA,
+    HOST_DATA,
+    JOURNAL_DATA,
+    MEM_DATA,
+    RAM_DATA,
+    TEMP_DATA,
+    UPTIME_DATA,
+)
+
 #from rich.console import Console
 #from rich.panel import Panel
-from Systemtracker.helper import df,free, uptime, docker_ps, temp, journal, process_mem, process_cpu, host
-import json
-import re
-from config import DISK_DATA,RAM_DATA,UPTIME_DATA,DOCKER_DATA,TEMP_DATA,JOURNAL_DATA, MEM_DATA, CPU_DATA, HOST_DATA
+from Systemtracker.helper import (
+    df,
+    docker_ps,
+    free,
+    host,
+    journal,
+    process_cpu,
+    process_mem,
+    temp,
+    uptime,
+)
 
 print(DISK_DATA)
 
@@ -96,7 +117,7 @@ def systemabruf(befehlskette):
 def systemabruf_pipe(befehlskette_pipe):
     for befehl in befehlskette_pipe:
         #try:
-            match = re.search("\|", befehl)
+            match = re.search(r"\|", befehl)
 
             if match:
                 davor = befehl[:match.start()].strip()
