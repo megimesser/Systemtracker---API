@@ -14,11 +14,11 @@ jobs:
 
       #checkt den Code aus - ohne diese Zeile lädt kein Code innerhalb der VM
       - name: Code auschecken
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       #Python wird eingerichtet  - Zur Ausführung des Codes 
       - name: Python einrichten
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       
