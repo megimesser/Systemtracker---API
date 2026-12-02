@@ -34,7 +34,7 @@ def get_connection(max_versuche: int = 5):
     for versuch in range(1, max_versuche + 1):
         try:
             return psycopg2.connect(
-                host="localhost",
+                host="192.168.178.30",
                 port=5433,
                 dbname=DATABASE_DB,
                 user=DATABASE_USER,

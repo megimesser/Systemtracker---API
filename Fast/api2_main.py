@@ -35,7 +35,7 @@ def opener(data):
 #Datenbankverbindung
 while True:
     try: 
-        conn = psycopg2.connect(host = "localhost",port= 5433,database = DATABASE_DB, user = DATABASE_USER, password = DATABASE_PW,cursor_factory = RealDictCursor)
+        conn = psycopg2.connect(host = "192.168.178.30",port= 5433,database = DATABASE_DB, user = DATABASE_USER, password = DATABASE_PW,cursor_factory = RealDictCursor)
         cursor = conn.cursor()
         print("Database connection was succesfull!")
         break
