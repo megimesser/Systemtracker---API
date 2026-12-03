@@ -35,7 +35,7 @@ class Base(DeclarativeBase):
 
 
 @contextmanager
-def get_session():
+def get_db():
     """Session mit garantiertem Aufräumen."""
 
     session = SessionLocal()
