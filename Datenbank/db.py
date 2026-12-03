@@ -29,14 +29,11 @@ with engine.connect() as connection:
 SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
 
 
-Base = DeclarativeBase()
-
-
 class Base(DeclarativeBase):
     """Basisklasse für alle ORM-Modelle."""
     pass
 
-
+Base = DeclarativeBase()
 
 
 @contextmanager
