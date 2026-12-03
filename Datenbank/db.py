@@ -33,8 +33,6 @@ class Base(DeclarativeBase):
     """Basisklasse für alle ORM-Modelle."""
     pass
 
-Base = DeclarativeBase()
-
 
 @contextmanager
 def get_session():
