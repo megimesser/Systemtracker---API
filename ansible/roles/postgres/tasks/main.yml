@@ -10,7 +10,6 @@
 
     - name: Postgres-Container starten und auf Healthcheck warten
       community.docker.docker_compose_v2:
-        # … wie bisher
           project_src: "{{ work_dir }}"
           state: present
           wait: true

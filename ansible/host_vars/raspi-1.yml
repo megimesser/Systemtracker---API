@@ -11,4 +11,3 @@ projekt_ordner:
   - /opt/systemtracker/data
   - /opt/systemtracker/src
 
-begruessung: "Hallo aus hosts_vars/raspi-1"

@@ -4,39 +4,39 @@
   become: true
   gather_facts: true  # Infos über Systeme sammeln
 
+  tasks:
+    - name: Welche Variable gewinnt?
+      ansible.builtin.debug:
+        msg: "{{ begruessung }}"                      
 
-- name: Welche Variable gewinnt?
-  ansible.builtin.debug:
-    msg: "{{ begruessung }}"                      
+    - name: Basispakete auf Debian installieren
+      ansible.builtin.apt:
+        name: "{{ collector_pakete }}"                      
+        state: present
+        update_cache: true
+      when: ansible_facts['os_family'] == "Debian"      
 
-- name: Basispakete auf Debian installieren
-  ansible.builtin.apt:
-    name: "{{ collector_pakete }}"                      
-    state: present
-    update_cache: true
-  when: ansible_facts['os_family'] == "Debian"      
+    - name: Basispakete auf CentOs installieren
+      ansible.builtin.dnf:                      
+        name: "{{ collector_pakete }}"
+        state: present
+      when: ansible_facts["os_family"] == "RedHat"                           
 
-- name: Basispakete auf CentOs installieren
-  ansible.builtin.dnf:                      
-    name: "{{ collector_pakete }}"
-    state: present
-  when: ansible_facts["os_family"] == "RedHat"                           
-
-- name: Projektordner anlegen
-  ansible.builtin.file:
-    path: "{{ item }}"                    
-    state: directory                             
-    mode: "0755"
-  loop: "{{ projekt_ordner }}"                 
+    - name: Projektordner anlegen
+      ansible.builtin.file:
+        path: "{{ item }}"                    
+        state: directory                             
+        mode: "0755"
+      loop: "{{ projekt_ordner }}"                 
 
 
-- name: Prüfen, ob Docker installiert ist
-  ansible.builtin.command: docker --version
-  register: docker_check                         
-  changed_when: false
-  failed_when: false
+    - name: Prüfen, ob Docker installiert ist
+      ansible.builtin.command: docker --version
+      register: docker_check                         
+      changed_when: false
+      failed_when: false
 
-- name: Warnung, wenn Docker fehlt
-  ansible.builtin.debug:
-    msg: "Docker fehlt auf {{ inventory_hostname }}"
-  when: docker_check.rc != 0                          
+    - name: Warnung, wenn Docker fehlt
+      ansible.builtin.debug:
+        msg: "Docker fehlt auf {{ inventory_hostname }}"
+      when: docker_check.rc != 0                          
