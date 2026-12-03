@@ -12,7 +12,7 @@ from config import (
     TEMP_DATA,
     UPTIME_DATA,
 )
-from Datenbank.db import get_db
+from Datenbank.db import db_session
 from Datenbank.helper import lade_hostname
 from Datenbank.models import Cpu, Datentraeger, Docker, Host, Proc, Ram, Sysinfo, Temp
 
@@ -49,7 +49,7 @@ def counter(data, field, number):
 
 
 def speichere_positionen(counter_path,daten: list[dict], hostname: str) -> int:
-    with get_session() as session:
+    with db_session() as session:
         objekte = [
             Datentraeger(
                 hostname = hostname,
@@ -69,7 +69,7 @@ def speichere_positionen(counter_path,daten: list[dict], hostname: str) -> int:
 
 
 def speichere_positionen_ram(counter_path,daten: list[dict], hostname: str) -> int:
-    with get_session() as session:
+    with db_session() as session:
         objekte = [
             Ram(
                 hostname = hostname,
@@ -88,7 +88,7 @@ def speichere_positionen_ram(counter_path,daten: list[dict], hostname: str) -> i
 
 
 def speichere_positionen_sys(counter_path,daten: list[dict], hostname: str) -> int:
-    with get_session() as session:
+    with db_session() as session:
         objekte = [
             Sysinfo(
                 hostname = hostname,
@@ -105,7 +105,7 @@ def speichere_positionen_sys(counter_path,daten: list[dict], hostname: str) -> i
 
 
 def speichere_positionen_docker(counter_path,daten: list[dict], hostname: str) -> int:
-    with get_session() as session:
+    with db_session() as session:
         objekte = [
             Docker(
                 hostname = hostname,
@@ -125,7 +125,7 @@ def speichere_positionen_docker(counter_path,daten: list[dict], hostname: str) -
 
 
 def speichere_positionen_temp(counter_path,daten: list[dict], hostname: str) -> int:
-    with get_session() as session:
+    with db_session() as session:
         objekte = [
             Temp(
                 hostname = hostname,
@@ -140,7 +140,7 @@ def speichere_positionen_temp(counter_path,daten: list[dict], hostname: str) -> 
     
 
 def speichere_positionen_proc(counter_path,daten: list[dict], hostname: str) -> int:
-    with get_session() as session:
+    with db_session() as session:
         objekte = [
             Proc(
                 hostname = hostname,
@@ -157,7 +157,7 @@ def speichere_positionen_proc(counter_path,daten: list[dict], hostname: str) -> 
 
 
 def speichere_positionen_cpu(counter_path,daten: list[dict],hostname: str) -> int:
-    with get_session() as session:
+    with db_session() as session:
         objekte = [
             Cpu(
                 hostname = hostname,
@@ -174,7 +174,7 @@ def speichere_positionen_cpu(counter_path,daten: list[dict],hostname: str) -> in
     
 
 def speichere_positionen_host(counter_path,daten: list[dict], hostname: str) -> int:
-    with get_session() as session:
+    with db_session() as session:
         objekte = [
             Host(
                 hostname = hostname, 

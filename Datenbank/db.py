@@ -34,9 +34,8 @@ class Base(DeclarativeBase):
     pass
 
 
-@contextmanager
 def get_db():
-    """Session mit garantiertem Aufräumen."""
+    """Session mit garantiertem Aufräumen (Generator für FastAPI Depends)."""
 
     session = SessionLocal()
 
@@ -57,3 +56,6 @@ def get_db():
     finally:
         session.close()
 
+
+# Context-Manager-Variante für `with db_session() as session:` (z. B. in crud.py)
+db_session = contextmanager(get_db)
