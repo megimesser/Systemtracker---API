@@ -12,7 +12,7 @@ from config import (
     TEMP_DATA,
     UPTIME_DATA,
 )
-from Datenbank.db import get_session
+from Datenbank.db import get_db
 from Datenbank.helper import lade_hostname
 from Datenbank.models import Cpu, Datentraeger, Docker, Host, Proc, Ram, Sysinfo, Temp
 
