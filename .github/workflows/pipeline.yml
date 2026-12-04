@@ -35,6 +35,9 @@ jobs:
           pip install ruff
           ruff check .
 
+      - name: Tests ausführen 
+        run: pytest
+
 
       
      # Linter Korrekturen durchführen - bricht aktuell die Tests ab 
@@ -47,7 +50,6 @@ jobs:
      # - name: Health Check ausführen
       #  run: python pipeline.py --strict
       
-     # - name: Tests ausführen 
-      #  run: pytest
+    
 
       

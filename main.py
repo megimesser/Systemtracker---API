@@ -25,7 +25,7 @@ from Datenbank.helper import lade_hostname
 from Systemtracker.systemabfrage import systemabruf, systemabruf_pipe
 
 print(systemabruf(BEFEHLSKETTE))
-#print(systemabruf_pipe(BEFEHLSKETTE_PIPE))
+print(systemabruf_pipe(BEFEHLSKETTE_PIPE))
 
 
 

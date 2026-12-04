@@ -1,33 +1,7 @@
 from Systemtracker.systemabfrage import systemabruf, systemabruf_pipe
 
 
-from config import (
-    CPU_DATA,
-    DISK_DATA,
-    DOCKER_DATA,
-    HOST_DATA,
-    JOURNAL_DATA,
-    MEM_DATA,
-    RAM_DATA,
-    TEMP_DATA,
-    UPTIME_DATA,
-)
 
-
-from Systemtracker.helper import (
-    df,
-    docker_ps,
-    free,
-    host,
-    journal,
-    process_cpu,
-    process_mem,
-    temp,
-    uptime,
-)
-
-
-from befehle import BEFEHLSKETTE, BEFEHLSKETTE_PIPE
 
 
 def test_beispiel():
