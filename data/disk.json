@@ -3,14 +3,14 @@
         "filesystem": "/dev/disk3s3s1",
         "size": "926Gi",
         "used": "16Gi",
-        "available": "398Gi",
+        "available": "410Gi",
         "capacity": "4%",
         "mounted_on": "/"
     },
     {
         "filesystem": "devfs",
-        "size": "223Ki",
-        "used": "223Ki",
+        "size": "210Ki",
+        "used": "210Ki",
         "available": "0Bi",
         "capacity": "100%",
         "mounted_on": "/dev"
@@ -18,16 +18,16 @@
     {
         "filesystem": "/dev/disk3s6",
         "size": "926Gi",
-        "used": "10Gi",
-        "available": "398Gi",
-        "capacity": "3%",
+        "used": "20Ki",
+        "available": "410Gi",
+        "capacity": "1%",
         "mounted_on": "/System/Volumes/VM"
     },
     {
         "filesystem": "/dev/disk3s4",
         "size": "926Gi",
         "used": "16Gi",
-        "available": "398Gi",
+        "available": "410Gi",
         "capacity": "4%",
         "mounted_on": "/System/Volumes/Preboot"
     },
@@ -35,7 +35,7 @@
         "filesystem": "/dev/disk3s2",
         "size": "926Gi",
         "used": "1.0Gi",
-        "available": "398Gi",
+        "available": "410Gi",
         "capacity": "1%",
         "mounted_on": "/System/Volumes/Update"
     },
@@ -66,8 +66,8 @@
     {
         "filesystem": "/dev/disk3s1",
         "size": "926Gi",
-        "used": "483Gi",
-        "available": "398Gi",
+        "used": "482Gi",
+        "available": "410Gi",
         "capacity": "55%",
         "mounted_on": "/System/Volumes/Data"
     },
@@ -80,51 +80,27 @@
         "mounted_on": "/System/Volumes/Data/home"
     },
     {
+        "filesystem": "/Applications/Visual",
+        "size": "Studio",
+        "used": "Code.app",
+        "available": "926Gi",
+        "capacity": "480Gi",
+        "mounted_on": "/private/var/folders/_f/tf9xyfhs0tzcx0zq5ht6h0400000gn/T/AppTranslocation/79B15CFF-EDA0-4BB5-B243-ABA31464E87E"
+    },
+    {
+        "filesystem": "/dev/disk3s3",
+        "size": "926Gi",
+        "used": "16Gi",
+        "available": "410Gi",
+        "capacity": "4%",
+        "mounted_on": "/System/Volumes/Update/mnt1"
+    },
+    {
         "filesystem": "/dev/disk4s3",
         "size": "1.4Gi",
         "used": "718Mi",
         "available": "760Mi",
         "capacity": "49%",
         "mounted_on": "Chrome"
-    },
-    {
-        "filesystem": "/Volumes/Google",
-        "size": "Chrome/Google",
-        "used": "Chrome.app",
-        "available": "1.4Gi",
-        "capacity": "718Mi",
-        "mounted_on": "/private/var/folders/_f/tf9xyfhs0tzcx0zq5ht6h0400000gn/T/AppTranslocation/E52FC503-175C-4A94-A3DD-8986967E97EC"
-    },
-    {
-        "filesystem": "/Users/maximilian/Downloads/Visual",
-        "size": "Studio",
-        "used": "Code.app",
-        "available": "926Gi",
-        "capacity": "470Gi",
-        "mounted_on": "/private/var/folders/_f/tf9xyfhs0tzcx0zq5ht6h0400000gn/T/AppTranslocation/B7770136-DD16-4F6E-932A-99B3D9904AC0"
-    },
-    {
-        "filesystem": "/Users/maximilian/Desktop/Downloads/Visual",
-        "size": "Studio",
-        "used": "Code-2.app",
-        "available": "926Gi",
-        "capacity": "477Gi",
-        "mounted_on": "/private/var/folders/_f/tf9xyfhs0tzcx0zq5ht6h0400000gn/T/AppTranslocation/E15AC0CA-9C61-4A5A-8144-439B339BF4AF"
-    },
-    {
-        "filesystem": "/dev/disk2s1",
-        "size": "5.0Gi",
-        "used": "2.4Gi",
-        "available": "2.6Gi",
-        "capacity": "48%",
-        "mounted_on": "/System/Volumes/Update/SFR/mnt1"
-    },
-    {
-        "filesystem": "/dev/disk3s3",
-        "size": "926Gi",
-        "used": "16Gi",
-        "available": "398Gi",
-        "capacity": "4%",
-        "mounted_on": "/System/Volumes/Update/mnt1"
     }
 ]

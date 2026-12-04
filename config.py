@@ -22,13 +22,11 @@ COUNTER_DATA = BASE_DIR / "data" / "counter.json"
 
 load_dotenv(BASE_DIR / ".env")
 
-DATABASE_PW = os.getenv("DATABASE_PW")
-
-
-
 DATABASE_USER = os.getenv("POSTGRES_USER")
 DATABASE_PW = os.getenv("POSTGRES_PASSWORD")
 DATABASE_DB = os.getenv("POSTGRES_DB")
+DATABASE_HOST = os.getenv("POSTGRES_HOST", "192.168.178.30")
+DATABASE_PORT = int(os.getenv("POSTGRES_PORT", "5433"))
  
 #Befehlskette 
 # Diese Befehlskette sollen beim Aufruf des Systemtrackers alle durchgeführt werden 

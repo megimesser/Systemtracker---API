@@ -60,14 +60,19 @@ def systemabruf(befehlskette):
             )
 
             lines = result.stdout.splitlines()
-            print(befehl)
+            #print(befehl)
+            print(result)
 
             if befehl == ['df', '-h']:
                 df(lines,DISK_DATA)#"disk.json")
 
+                # Für Test
+                #print(lines)
+                
+
             if befehl == ['hostnamectl']:
                 host(lines,HOST_DATA)
-                print("hierkommt hostename")
+                #print("hierkommt hostename")
 
             ### neue Funktion für Hostname welche lediglich den hostname an sich speichert 
 
@@ -79,18 +84,21 @@ def systemabruf(befehlskette):
                 
 
             if befehl == ['docker', 'ps', '--format', '{{json .}}']:
-                print("docker path läuft")
+                #print("docker path läuft")
                 docker_ps(lines,DOCKER_DATA)
 
             if befehl == ['vcgencmd', 'measure_temp']:
                 temp(lines,TEMP_DATA)
+                
             
-            
+        
 
         except subprocess.CalledProcessError as e:
             print(f"Befehl fehlgeschlagen, returncode {e.returncode} : Befehl")
         except FileNotFoundError:
             print("Tool ist auf diesem System nicht installiert")
+        return 
+         
 
 
 
@@ -109,6 +117,7 @@ def systemabruf_pipe(befehlskette_pipe):
 
                 befehl_1 = befehl = shlex.split(davor)
                 befehl_2 = befehl = shlex.split(danach)
+
 
                 ps = subprocess.Popen(
                     befehl_1,
@@ -130,7 +139,8 @@ def systemabruf_pipe(befehlskette_pipe):
                 #print(befehl_1 + befehl_2)
 
                 lines = ps_2.stdout.splitlines()
-                #print(lines)
+                print(lines)
+
 
 
             
@@ -152,4 +162,4 @@ def systemabruf_pipe(befehlskette_pipe):
 
 if __name__ == "__main__":
     print(systemabruf(befehlskette))
-    print(systemabruf_pipe(befehlskette_pipe))
+    #print(systemabruf_pipe(befehlskette_pipe))
