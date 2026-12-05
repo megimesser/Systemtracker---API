@@ -17,6 +17,8 @@ def df(lines,path):
             "capacity": parts[4],
             "mounted_on": parts[-1],
                                         })
+    # Für Tests
+    print(entries)
 
     with open(path, "w") as f:
         json.dump(entries, f, indent=4)
