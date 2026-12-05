@@ -1,0 +1,16 @@
+Filesystem                                  Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s3s1                             926Gi    16Gi   409Gi     4%    459k  4.3G    0%   /
+devfs                                      208Ki   208Ki     0Bi   100%     718     0  100%   /dev
+/dev/disk3s6                               926Gi    20Ki   409Gi     1%       0  4.3G    0%   /System/Volumes/VM
+/dev/disk3s4                               926Gi    16Gi   409Gi     4%    1.8k  4.3G    0%   /System/Volumes/Preboot
+/dev/disk3s2                               926Gi   1.0Gi   409Gi     1%     486  4.3G    0%   /System/Volumes/Update
+/dev/disk1s2                               500Mi   6.0Mi   480Mi     2%       1  4.9M    0%   /System/Volumes/xarts
+/dev/disk1s1                               500Mi   5.6Mi   480Mi     2%      36  4.9M    0%   /System/Volumes/iSCPreboot
+/dev/disk1s3                               500Mi   3.6Mi   480Mi     1%      71  4.9M    0%   /System/Volumes/Hardware
+/dev/disk3s1                               926Gi   482Gi   409Gi    55%    2.6M  4.3G    0%   /System/Volumes/Data
+map auto_home                                0Bi     0Bi     0Bi   100%       0     0     -   /System/Volumes/Data/home
+/dev/disk4s3                               1.4Gi   718Mi   760Mi    49%     707  4.3G    0%   /Volumes/Google Chrome
+/dev/disk2s1                               5.0Gi   2.4Gi   2.6Gi    48%      72   27M    0%   /System/Volumes/Update/SFR/mnt1
+/dev/disk3s3                               926Gi    16Gi   409Gi     4%    459k  4.3G    0%   /System/Volumes/Update/mnt1
+/Volumes/Google Chrome/Google Chrome.app   1.4Gi   718Mi   760Mi    49%     707  4.3G    0%   /private/var/folders/_f/tf9xyfhs0tzcx0zq5ht6h0400000gn/T/AppTranslocation/0ABDB28A-3F34-478E-B07E-985DA3903CCC
+/Applications/Visual Studio Code.app       926Gi   482Gi   409Gi    55%    2.6M  4.3G    0%   /private/var/folders/_f/tf9xyfhs0tzcx0zq5ht6h0400000gn/T/AppTranslocation/7410EFF1-93EF-4638-B381-B78EF492B6EA

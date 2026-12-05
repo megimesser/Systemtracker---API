@@ -9,8 +9,8 @@
     },
     {
         "filesystem": "devfs",
-        "size": "210Ki",
-        "used": "210Ki",
+        "size": "208Ki",
+        "used": "208Ki",
         "available": "0Bi",
         "capacity": "100%",
         "mounted_on": "/dev"
@@ -80,12 +80,20 @@
         "mounted_on": "/System/Volumes/Data/home"
     },
     {
-        "filesystem": "/Applications/Visual",
-        "size": "Studio",
-        "used": "Code.app",
-        "available": "926Gi",
-        "capacity": "480Gi",
-        "mounted_on": "/private/var/folders/_f/tf9xyfhs0tzcx0zq5ht6h0400000gn/T/AppTranslocation/79B15CFF-EDA0-4BB5-B243-ABA31464E87E"
+        "filesystem": "/dev/disk4s3",
+        "size": "1.4Gi",
+        "used": "718Mi",
+        "available": "760Mi",
+        "capacity": "49%",
+        "mounted_on": "Chrome"
+    },
+    {
+        "filesystem": "/dev/disk2s1",
+        "size": "5.0Gi",
+        "used": "2.4Gi",
+        "available": "2.6Gi",
+        "capacity": "48%",
+        "mounted_on": "/System/Volumes/Update/SFR/mnt1"
     },
     {
         "filesystem": "/dev/disk3s3",
@@ -96,11 +104,19 @@
         "mounted_on": "/System/Volumes/Update/mnt1"
     },
     {
-        "filesystem": "/dev/disk4s3",
-        "size": "1.4Gi",
-        "used": "718Mi",
-        "available": "760Mi",
-        "capacity": "49%",
-        "mounted_on": "Chrome"
+        "filesystem": "/Volumes/Google",
+        "size": "Chrome/Google",
+        "used": "Chrome.app",
+        "available": "1.4Gi",
+        "capacity": "718Mi",
+        "mounted_on": "/private/var/folders/_f/tf9xyfhs0tzcx0zq5ht6h0400000gn/T/AppTranslocation/0ABDB28A-3F34-478E-B07E-985DA3903CCC"
+    },
+    {
+        "filesystem": "/Applications/Visual",
+        "size": "Studio",
+        "used": "Code.app",
+        "available": "926Gi",
+        "capacity": "482Gi",
+        "mounted_on": "/private/var/folders/_f/tf9xyfhs0tzcx0zq5ht6h0400000gn/T/AppTranslocation/7410EFF1-93EF-4638-B381-B78EF492B6EA"
     }
 ]
