@@ -1,0 +1,7 @@
+hostname: Pi2
+Icon name: computer
+Machine ID: f615024b77624aa5bd0db862feffd8b1
+Boot ID: 80c5bbd630bb4d1cb4521ccacfeb66ed
+Operating System: Debian GNU/Linux 13 (trixie)
+Kernel: Linux 6.18.50+rpt-rpi-2712
+Architecture: arm64

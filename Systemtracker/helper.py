@@ -18,7 +18,7 @@ def df(lines,path):
             "mounted_on": parts[-1],
                                         })
     # Für Tests
-    print(entries)
+    #print(entries)
 
     with open(path, "w") as f:
         json.dump(entries, f, indent=4)
@@ -28,7 +28,7 @@ def df(lines,path):
 def host(lines,path):
     entries = []
     zwischenspeicher = []
-    print(lines)
+    #print(lines)
     for line in lines:
 
         result = re.sub(r"^.*?:", "", line)
@@ -47,7 +47,7 @@ def host(lines,path):
     with open(path, "w") as f:
         json.dump(entries, f, indent=4)
     
-    print(entries)
+    #print(entries)
        
 
 
@@ -65,6 +65,7 @@ def free(lines,path):
             "available": parts[-1],
                 })
 
+    #print(entries)
     with open(path, "w") as f:
         json.dump(entries, f, indent=4)
 
@@ -146,6 +147,7 @@ def journal(lines,path):
 
     with open(path,"w") as f:
             json.dump(entries,f,indent=4)
+    
 
 
 

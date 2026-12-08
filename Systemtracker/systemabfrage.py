@@ -67,7 +67,7 @@ def systemabruf(befehlskette):
                 df(lines,DISK_DATA)#"disk.json")
 
                 # Für Test
-                #print(lines)
+                print(lines)
                 
 
             if befehl == ['hostnamectl']:
@@ -139,6 +139,8 @@ def systemabruf_pipe(befehlskette_pipe):
                 #print(befehl_1 + befehl_2)
 
                 lines = ps_2.stdout.splitlines()
+
+                #printstatement für tests
                 print(lines)
 
 

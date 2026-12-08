@@ -9,8 +9,8 @@
     },
     {
         "filesystem": "devfs",
-        "size": "208Ki",
-        "used": "208Ki",
+        "size": "210Ki",
+        "used": "210Ki",
         "available": "0Bi",
         "capacity": "100%",
         "mounted_on": "/dev"
@@ -96,14 +96,6 @@
         "mounted_on": "/System/Volumes/Update/SFR/mnt1"
     },
     {
-        "filesystem": "/dev/disk3s3",
-        "size": "926Gi",
-        "used": "16Gi",
-        "available": "409Gi",
-        "capacity": "4%",
-        "mounted_on": "/System/Volumes/Update/mnt1"
-    },
-    {
         "filesystem": "/Volumes/Google",
         "size": "Chrome/Google",
         "used": "Chrome.app",
@@ -118,5 +110,13 @@
         "available": "926Gi",
         "capacity": "482Gi",
         "mounted_on": "/private/var/folders/_f/tf9xyfhs0tzcx0zq5ht6h0400000gn/T/AppTranslocation/7410EFF1-93EF-4638-B381-B78EF492B6EA"
+    },
+    {
+        "filesystem": "/dev/disk3s3",
+        "size": "926Gi",
+        "used": "16Gi",
+        "available": "409Gi",
+        "capacity": "4%",
+        "mounted_on": "/System/Volumes/Update/mnt1"
     }
 ]

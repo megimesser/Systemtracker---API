@@ -2,8 +2,6 @@ from Systemtracker.systemabfrage import systemabruf, systemabruf_pipe
 
 
 
-
-
 def test_beispiel():
     eingabe = [1, 2, 3]          # Arrange: Daten vorbereiten
     ergebnis = sum(eingabe)      # Act: genau EINE Sache ausführen

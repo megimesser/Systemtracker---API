@@ -1,5 +1,5 @@
 Filesystem                                  Size    Used   Avail Capacity iused ifree %iused  Mounted on
-/dev/disk3s3s1                             926Gi    16Gi   409Gi     4%    459k  4.3G    0%   /
+/dev/disk3s3s1                             926Gi    16Gi   409Gi     4%    459k  4.3G    0%   /dev
 devfs                                      208Ki   208Ki     0Bi   100%     718     0  100%   /dev
 /dev/disk3s6                               926Gi    20Ki   409Gi     1%       0  4.3G    0%   /System/Volumes/VM
 /dev/disk3s4                               926Gi    16Gi   409Gi     4%    1.8k  4.3G    0%   /System/Volumes/Preboot
