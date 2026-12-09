@@ -3,7 +3,7 @@
         "filesystem": "/dev/disk3s3s1",
         "size": "926Gi",
         "used": "16Gi",
-        "available": "409Gi",
+        "available": "408Gi",
         "capacity": "4%",
         "mounted_on": "/"
     },
@@ -19,7 +19,7 @@
         "filesystem": "/dev/disk3s6",
         "size": "926Gi",
         "used": "20Ki",
-        "available": "409Gi",
+        "available": "408Gi",
         "capacity": "1%",
         "mounted_on": "/System/Volumes/VM"
     },
@@ -27,7 +27,7 @@
         "filesystem": "/dev/disk3s4",
         "size": "926Gi",
         "used": "16Gi",
-        "available": "409Gi",
+        "available": "408Gi",
         "capacity": "4%",
         "mounted_on": "/System/Volumes/Preboot"
     },
@@ -35,7 +35,7 @@
         "filesystem": "/dev/disk3s2",
         "size": "926Gi",
         "used": "1.0Gi",
-        "available": "409Gi",
+        "available": "408Gi",
         "capacity": "1%",
         "mounted_on": "/System/Volumes/Update"
     },
@@ -66,8 +66,8 @@
     {
         "filesystem": "/dev/disk3s1",
         "size": "926Gi",
-        "used": "482Gi",
-        "available": "409Gi",
+        "used": "483Gi",
+        "available": "408Gi",
         "capacity": "55%",
         "mounted_on": "/System/Volumes/Data"
     },
@@ -115,7 +115,7 @@
         "filesystem": "/dev/disk3s3",
         "size": "926Gi",
         "used": "16Gi",
-        "available": "409Gi",
+        "available": "408Gi",
         "capacity": "4%",
         "mounted_on": "/System/Volumes/Update/mnt1"
     }

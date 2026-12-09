@@ -5,7 +5,29 @@ from pathlib import Path
 DATEN = Path(__file__).parent / "data"
 
 
+# Test df - helperfunction
+def test_df_parser(read_in,data_delivery):
+    #read_in("df_beispiel.txt")
+    #lines = (DATEN / "df_beispiel.txt").read_text().splitlines()  # Arrange: feste Eingabe
 
+    lines = read_in("df_beispiel.txt")
+    teststring = lines[0].lower()
+    strippart = teststring[0:10]
+    
+    
+    daten = data_delivery("df_json",df,lines)
+
+    strippart_2 = list(daten[0])[0]
+    strippart_2 = str(strippart_2)
+
+
+    assert strippart == strippart_2    # Assert: du kennst die Datei, also weißt du exakt, was rauskommen muss
+
+
+
+
+
+"""
 # Test df - helperfunction
 def test_df_parser(tmp_path):
     lines = (DATEN / "df_beispiel.txt").read_text().splitlines()  # Arrange: feste Eingabe
@@ -26,12 +48,12 @@ def test_df_parser(tmp_path):
 
     assert strippart == strippart_2    # Assert: du kennst die Datei, also weißt du exakt, was rauskommen muss
 
-
+"""
 
 
 # Test df - helperfunction
-def test_df_parser_full(tmp_path):
-    lines = (DATEN / "df_beispiel.txt").read_text().splitlines()  # Arrange: feste Eingabe
+def test_df_parser_full(read_in,data_delivery):
+    lines = read_in("df_beispiel.txt")
 
     teststring = lines[1].lower()
     #strippart = teststring[0:10]
@@ -43,12 +65,9 @@ def test_df_parser_full(tmp_path):
     bereinigt = list(filter(str.strip, f))
     #print(bereinigt)
     
-    ziel = tmp_path / "df.json"
+    daten = data_delivery("df_json",df,lines)
 
-    df(lines, ziel)                        
-
-
-    daten = json.loads(ziel.read_text())
+   
 
 
     data_1 = daten[0]["filesystem"].lower()
@@ -72,18 +91,14 @@ def test_df_parser_full(tmp_path):
 
 
 # Test host - helperfunction
-def test_host_parser(tmp_path):
-    lines = (DATEN / "host_beispiel.txt").read_text().splitlines()  # Arrange: feste Eingabe
+def test_host_parser(read_in,data_delivery):
+    lines = read_in("host_beispiel.txt")
 
     teststring = lines[0].lower()
     strippart = teststring[0:8]
     #print(strippart)
     
-    ziel = tmp_path / "host.json"
-
-    host(lines, ziel)                        
-
-    daten = json.loads(ziel.read_text())
+    daten = data_delivery("host.json",host,lines)
 
     strippart_2 = list(daten[0])[0]
     strippart_2 = str(strippart_2)
@@ -95,8 +110,8 @@ def test_host_parser(tmp_path):
 
 
 
-def test_free_parser(tmp_path):
-    lines = (DATEN/ "free_beispiel.txt").read_text().splitlines()
+def test_free_parser(read_in,data_delivery):
+    lines = read_in("free_beispiel.txt")
 
     teststring = lines[1].lower()
     
@@ -106,13 +121,9 @@ def test_free_parser(tmp_path):
     bereinigt = list(filter(str.strip, f))
     #print(bereinigt)
 
-    ziel = tmp_path / "free.json"
+    daten = data_delivery("free.json",free,lines)
 
-    free(lines, ziel)                        
-
-
-    daten = json.loads(ziel.read_text())
-
+    
 
     data_1 = daten[0]["marker"].lower()
     data_2 = daten[0]["total"].lower()
@@ -135,8 +146,8 @@ def test_free_parser(tmp_path):
 
 
 
-def test_uptime_parser(tmp_path):
-    lines = (DATEN/ "uptime_beispiel.txt").read_text().splitlines()
+def test_uptime_parser(read_in,data_delivery):
+    lines = read_in("uptime_beispiel.txt")
 
     teststring = lines[0].lower()
     #print(teststring)
@@ -154,12 +165,9 @@ def test_uptime_parser(tmp_path):
     #print(bereinigt)
     #print(bereinigt[1] + bereinigt[2])
 
-    ziel = tmp_path / "free.json"
+    daten = data_delivery("uptime.json",uptime,lines)
 
-    uptime(lines, ziel)                        
-
-
-    daten = json.loads(ziel.read_text())
+    
 
 
     data_1 = daten[0]["uptime"].lower()
@@ -177,8 +185,8 @@ def test_uptime_parser(tmp_path):
  
 
 
-def test_docker_parser(tmp_path):
-    lines = (DATEN/ "docker_beispiel.txt").read_text().splitlines()
+def test_docker_parser(read_in,data_delivery):
+    lines = read_in("docker_beispiel.txt")
 
     for line in lines: 
         data = json.loads(line)
@@ -192,14 +200,11 @@ def test_docker_parser(tmp_path):
         #print(image,container,runtime,status,ports)
 
     container = str(container)
+
+
+    daten = data_delivery("docker.json",docker_ps,lines)
     
-    ziel = tmp_path / "docker.json"
-
-
-    docker_ps(lines, ziel)                        
-
-
-    daten = json.loads(ziel.read_text())
+    
 
     #print(daten)
 
@@ -228,20 +233,16 @@ def test_docker_parser(tmp_path):
 #print(dict(lines))
 
 
-def test_temp_parser(tmp_path):
-    lines = (DATEN/ "temp_beispiel.txt").read_text().splitlines()
-
+def test_temp_parser(read_in,data_delivery):
+    lines = read_in("temp_beispiel.txt")
     teststring = lines[0]
 
+
+    daten = data_delivery("temp.json",temp,lines)
+
     
     
-    ziel = tmp_path / "temp.json"
-
-
-    temp(lines, ziel)                        
-
-
-    daten = json.loads(ziel.read_text())
+    
 
 
     daten_1 = daten[0]["temp"]
@@ -253,18 +254,16 @@ def test_temp_parser(tmp_path):
 
 
     
-def test_journal_parser(tmp_path):
-    lines = (DATEN/ "journal_beispiel.txt").read_text().splitlines()
+def test_journal_parser(read_in,data_delivery):
+    lines = read_in("journal_beispiel.txt")
 
     
 
     #print(lines)
 
-    ziel = tmp_path / "journal.json"
+    daten = data_delivery("journal.json",journal,lines)
 
-    journal(lines,ziel)
-
-    daten = json.loads(ziel.read_text())
+    
 
     daten_1 = daten[0]
     #print(daten_1)
@@ -282,8 +281,8 @@ def test_journal_parser(tmp_path):
 
 
 
-def test_mem_parser(tmp_path):
-    lines = (DATEN/ "mem_beispiel.txt").read_text().splitlines()
+def test_mem_parser(read_in,data_delivery):
+    lines = read_in("mem_beispiel.txt")
 
     for line in lines[1:]:
         
@@ -297,11 +296,9 @@ def test_mem_parser(tmp_path):
 
     #print(lines)
 
-    ziel = tmp_path / "mem.json"
+    daten = data_delivery("mem.json",process_mem,lines)
 
-    process_mem(lines,ziel)
 
-    daten = json.loads(ziel.read_text())
     print(daten)
 
     daten_1 = daten[0]["User"]
@@ -316,8 +313,8 @@ def test_mem_parser(tmp_path):
 
   
 
-def test_cpu_parser(tmp_path):
-    lines = (DATEN/ "cpu_beispiel.txt").read_text().splitlines()
+def test_cpu_parser(read_in,data_delivery):
+    lines = read_in("cpu_beispiel.txt")
 
     for line in lines[1:]:
         
@@ -331,11 +328,9 @@ def test_cpu_parser(tmp_path):
 
     #print(lines)
 
-    ziel = tmp_path / "cpu.json"
+    daten = data_delivery("cpu.json",process_cpu,lines)
 
-    process_cpu(lines,ziel)
-
-    daten = json.loads(ziel.read_text())
+    
     print(daten)
 
     daten_1 = daten[0]["User"]
