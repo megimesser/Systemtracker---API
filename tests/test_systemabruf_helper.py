@@ -1,6 +1,7 @@
 import json
 from Systemtracker.helper import df,host,free,uptime,docker_ps,temp,journal,process_mem,process_cpu
 from pathlib import Path
+import pytest
 
 DATEN = Path(__file__).parent / "data"
 
@@ -344,7 +345,48 @@ def test_cpu_parser(read_in,data_delivery):
 
 
 
+"""
 
+Parametisierung
+
+import pytest
+
+@pytest.mark.parametrize("eingabe, erwartet", [
+    ("45.2 a", "45.2"),
+    ("47.0 b", "47.0"),
+    ("  50.1 c", "50.1"),
+])
+def test_erster_wert(eingabe, erwartet):
+    assert eingabe.split()[0] == erwartet
+"""
+
+
+
+
+@pytest.mark.parametrize("parser, textfile, erwartet", [
+    pytest.param(
+        process_cpu,
+        "cpu_beispiel.txt",
+        {"User": "root", "PID": "3", "%CPU": "0.0"},
+        id="cpu",
+    ),
+
+    pytest.param(
+        process_mem,
+        "mem_beispiel.txt",
+        {"User": "root", "PID": "2", "%MEM": "0.0"},
+        id="mem",
+    ),
+
+
+])
+
+def test_parser(read_in, data_delivery, parser, textfile, erwartet):
+    lines = read_in(textfile)
+
+    daten = data_delivery("ergebnis.json", parser, lines)
+
+    assert daten[0] == erwartet
 
 
 
