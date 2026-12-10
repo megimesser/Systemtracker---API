@@ -1,6 +1,7 @@
 from Systemtracker.systemabfrage import systemabruf, systemabruf_pipe
-
-
+from types import SimpleNamespace
+from config import DISK_DATA, CPU_DATA
+import Systemtracker.systemabfrage as sa
 
 def test_beispiel():
     eingabe = [1, 2, 3]          # Arrange: Daten vorbereiten
@@ -33,3 +34,65 @@ def test_systemabruf_pipe(capfd):
 
     assert "USER" in ergebnis.out
 
+
+
+# Monkeypatching als Arrange → Act → Assert
+
+#Stub
+def test_df_ausgabe_landet_beim_df_parser(monkeypatch):
+    def fake_run(befehl, **kwargs):
+        print(f"\n[1] fake_run aufgerufen mit befehl={befehl}")
+        objekt = SimpleNamespace(stdout="Zeile A\nZeile B\n", returncode=0)
+        print(f"[2] fake_run gibt zurück: {objekt}")
+        return objekt
+
+    # Spion
+    aufrufe = []
+    def fake_df(lines, pfad):
+        print(f"[3] fake_df aufgerufen mit lines={lines}, pfad={pfad}")
+        aufrufe.append((lines, pfad))
+
+    monkeypatch.setattr("Systemtracker.systemabfrage.subprocess.run", fake_run)
+    monkeypatch.setattr("Systemtracker.systemabfrage.df", fake_df)
+
+    # Act
+    systemabruf(["df -h"])
+
+    # Assert
+    print(f"[4] Inhalt von aufrufe nach dem Lauf: {aufrufe}")
+    assert aufrufe == [(["Zeile A", "Zeile B"], DISK_DATA)]
+
+
+    # Fixtures
+    # Parametisierung
+    # Fehler und Attrappen 
+    # Datenbank Tests
+    # Fast API test
+    # Coverage test
+
+
+def test_pipe_ausgabe_landet_beim_process_cpu(monkeypatch):
+    class FakeStdout:
+        def close(self):
+            pass
+
+    class FakePopen:
+        def __init__(self, befehl, **kwargs):
+            self.stdout = FakeStdout()
+        def wait(self):
+            return 0
+
+    def fake_run(befehl, **kwargs):
+        return SimpleNamespace(stdout="Zeile A\nZeile B\n", returncode=0)
+
+    aufrufe = []
+    def fake_parser(lines, pfad):
+        aufrufe.append((lines, pfad))
+
+    monkeypatch.setattr("Systemtracker.systemabfrage.subprocess.Popen", FakePopen)
+    monkeypatch.setattr("Systemtracker.systemabfrage.subprocess.run", fake_run)
+    monkeypatch.setattr("Systemtracker.systemabfrage.process_cpu", fake_parser)
+
+    systemabruf_pipe(["ps aux --sort=-%cpu | head -10"])
+
+    assert aufrufe == [(["Zeile A", "Zeile B"], CPU_DATA)]
