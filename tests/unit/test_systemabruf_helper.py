@@ -3,7 +3,7 @@ from Systemtracker.helper import df,host,free,uptime,docker_ps,temp,journal,proc
 from pathlib import Path
 import pytest
 
-DATEN = Path(__file__).parent / "data"
+DATEN = Path(__file__).parent.parent / "data"
 
 
 # Test df - helperfunction
