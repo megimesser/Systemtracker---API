@@ -23,11 +23,12 @@ COUNTER_DATA = BASE_DIR / "data" / "counter.json"
 
 load_dotenv(BASE_DIR / ".env")
 
-DATABASE_USER = os.getenv("POSTGRES_USER")
-DATABASE_PW = os.getenv("POSTGRES_PASSWORD")
-DATABASE_DB = os.getenv("POSTGRES_DB")
-DB_BIND_IP = os.getenv("DB_BIND_IP", "192.168.178.30")
-DATABASE_PORT = int(os.getenv("POSTGRES_PORT", "5433"))
+# Gleiche Namen wie in compose.yaml und .github/workflows/pipeline.yml
+DATABASE_USER = os.getenv("DATABASE_USER")
+DATABASE_PW = os.getenv("DATABASE_PW")
+DATABASE_DB = os.getenv("DATABASE_DB")
+DB_BIND_IP = os.getenv("DB_BIND_IP", "192.168.178.30")   # Produktion: raspi-2
+DATABASE_PORT = int(os.getenv("DATABASE_PORT", "5433"))
  
 #Befehlskette 
 # Diese Befehlskette sollen beim Aufruf des Systemtrackers alle durchgeführt werden 

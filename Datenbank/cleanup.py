@@ -5,7 +5,7 @@ import time
 import psycopg2
 from psycopg2 import sql
 
-from config import DATABASE_DB, DATABASE_PW, DATABASE_USER
+from config import DATABASE_DB, DATABASE_PORT, DATABASE_PW, DATABASE_USER, DB_BIND_IP
 
 RETENTION_TAGE = 2
 MAX_VERSUCHE = 5
@@ -16,8 +16,7 @@ def verbinden():
     for versuch in range(1, MAX_VERSUCHE + 1):
         try:
             return psycopg2.connect(
-                host="192.168.178.20", port=5433,
-                #host="192.168.178.30", port=5433,
+                host=DB_BIND_IP, port=DATABASE_PORT,
                 dbname=DATABASE_DB, user=DATABASE_USER, password=DATABASE_PW,
             )
         except psycopg2.OperationalError as error:

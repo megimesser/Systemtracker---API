@@ -4,7 +4,6 @@ from Datenbank.db import DATABASE_URL, engine, verbindungs_test, SessionLocal, g
 
 """g
 export DB_BIND_IP=127.0.0.1
-export DATABASE_HOST=localhost
 docker compose up -d --wait
 python -m pytest tests/integration -v
 """

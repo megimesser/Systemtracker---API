@@ -15,7 +15,8 @@ jobs:
       DATABASE_USER: test
       DATABASE_PW: test
       DATABASE_DB: systemtracker
-      DB_BIND_IP: localhost
+      DATABASE_PORT: 5433
+      DB_BIND_IP: 127.0.0.1
 
     steps:
 
@@ -38,7 +39,7 @@ jobs:
 
       - name: Datenbank erstellen
         run: |
-          docker compose up
+          docker compose up -d --wait
 
 
       - name: Lint

@@ -12,7 +12,7 @@ from psycopg2.extras import RealDictCursor
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from config import COUNTER_DATA, DATABASE_DB, DATABASE_PW, DATABASE_USER
+from config import COUNTER_DATA, DATABASE_DB, DATABASE_PORT, DATABASE_PW, DATABASE_USER, DB_BIND_IP
 from Datenbank.db import get_db
 from Datenbank.models import Datentraeger
 
@@ -34,8 +34,8 @@ def get_connection(max_versuche: int = 5):
     for versuch in range(1, max_versuche + 1):
         try:
             return psycopg2.connect(
-                host="192.168.178.30",
-                port=5433,
+                host=DB_BIND_IP,
+                port=DATABASE_PORT,
                 dbname=DATABASE_DB,
                 user=DATABASE_USER,
                 password=DATABASE_PW,
