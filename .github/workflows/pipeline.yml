@@ -11,6 +11,11 @@ on:
 jobs:
   health-check:
     runs-on: ubuntu-latest
+    env:
+      DATABASE_USER: test
+      DATABASE_PW: test
+      DATABASE_DB: systemtracker
+      DB_BIND_IP: localhost
     steps:
 
       #checkt den Code aus - ohne diese Zeile lädt kein Code innerhalb der VM

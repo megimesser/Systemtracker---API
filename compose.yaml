@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_USER: ${DATABASE_USER}
       POSTGRES_PASSWORD: ${DATABASE_PW}
-      POSTGRES_DB: ${DATABASE_PW}
+      POSTGRES_DB: ${DATABASE_DB}
 
     ports:
       - "${DB_BIND_IP:-127.0.0.1}:5433:5432"
