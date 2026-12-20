@@ -4,6 +4,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
+load_dotenv()          # .env einlesen, Shell hat Vorrang (override=False)
 
 DISK = BASE_DIR / "Systemtracker" / "disk.json"
 
@@ -25,7 +26,7 @@ load_dotenv(BASE_DIR / ".env")
 DATABASE_USER = os.getenv("POSTGRES_USER")
 DATABASE_PW = os.getenv("POSTGRES_PASSWORD")
 DATABASE_DB = os.getenv("POSTGRES_DB")
-DATABASE_HOST = os.getenv("POSTGRES_HOST", "192.168.178.30")
+DB_BIND_IP = os.getenv("DB_BIND_IP", "192.168.178.30")
 DATABASE_PORT = int(os.getenv("POSTGRES_PORT", "5433"))
  
 #Befehlskette 

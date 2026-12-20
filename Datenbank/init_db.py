@@ -1,5 +1,5 @@
 import Datenbank.models  # noqa: F401 – Import nötig, damit die Modelle registriert werden
-from Datenbank.db import Base, check_connection, engine
+from Datenbank.db import Base, verbindungs_test, engine
 
 
 def init_db():
@@ -10,6 +10,6 @@ def init_db():
 
 
 if __name__ == "__main__":
-    if not check_connection():
+    if not verbindungs_test():
         raise SystemExit(1)
     init_db()
