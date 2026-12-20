@@ -16,6 +16,7 @@ jobs:
       DATABASE_PW: test
       DATABASE_DB: systemtracker
       DB_BIND_IP: localhost
+
     steps:
 
       #checkt den Code aus - ohne diese Zeile lädt kein Code innerhalb der VM
@@ -70,6 +71,7 @@ jobs:
       DATABASE_USER: test
       DATABASE_PW: test
       DATABASE_DB: systemtracker
+      DATABASE_PORT: 5433
       DB_BIND_IP: localhost
     steps:
       - uses: actions/checkout@v4
