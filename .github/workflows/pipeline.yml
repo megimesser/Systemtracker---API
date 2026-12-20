@@ -65,7 +65,7 @@ jobs:
       DATABASE_USER: test
       DATABASE_PW: test
       DATABASE_DB: systemtracker
-      DATABASE_HOST: localhost
+      DB_BIND_IP: localhost
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
