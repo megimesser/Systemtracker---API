@@ -72,7 +72,7 @@ jobs:
       DATABASE_PW: test
       DATABASE_DB: systemtracker
       DATABASE_PORT: 5433
-      DB_BIND_IP: localhost
+      DB_BIND_IP: 127.0.0.1
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
