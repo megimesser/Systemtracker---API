@@ -1,0 +1,16 @@
+[
+    {
+        "image": "postgres:17",
+        "container": "database",
+        "runtime": "2 days ago",
+        "status": "Up 2 days",
+        "ports": "0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp"
+    },
+    {
+        "image": "test- CRUD",
+        "container": "database",
+        "runtime": "2 days ago",
+        "status": "Up 2 days",
+        "ports": "0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp"
+    }
+]

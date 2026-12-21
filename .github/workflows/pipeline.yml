@@ -48,7 +48,7 @@ jobs:
           ruff check .
 
       - name: Tests ausführen 
-        run: pytest
+        run: python -m pytest tests/unit -v
 
 
       
@@ -90,8 +90,14 @@ jobs:
       - name: Schema anlegen
         run: python -m Datenbank.init_db
 
-      # - name: Schreiben und Lesen prüfen
-      #   run: python -m ___            # dein Prüfskript, Exit-Code 0 = Erfolg
+      - name: Schreiben
+        run: python -m Datenbank.crud
+
+      - name: Datenbanktests ausführen
+        run: python -m pytest tests/integration -v
+
+      
+      
 
       # - name: Logs bei Fehler
       #   if: failure()
