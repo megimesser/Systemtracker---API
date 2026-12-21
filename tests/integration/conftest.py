@@ -35,7 +35,9 @@ def verbindung():
 
 @pytest.fixture
 def abruf_dt(verbindung):
-    with verbindung.cursor() as cursor:
-        cursor.execute("SELECT * FROM dockerinformation")
-        print(cursor.fetchall())
-        return cursor.fetchall()
+    def _abruf_dt():
+        with verbindung.cursor() as cursor:
+            cursor.execute("SELECT * FROM dockerinformation")
+            return cursor.fetchall()
+    return _abruf_dt
+            

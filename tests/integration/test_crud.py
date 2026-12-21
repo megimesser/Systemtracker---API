@@ -26,8 +26,21 @@ def test_abruf_dt(test_db, abruf_dt):
     counter = (DATEN / "counter.json")
     hostname = (DATEN / "host.json")
 
-    # Schema anlegen
+   
 
     # In Datenbank schreiben
     speichere_positionen_docker(counter,opener(docker),lade_hostname(hostname))
-    print(abruf_dt)
+
+    funktion = abruf_dt()
+
+
+    hostname = funktion[0]["hostname"]
+    hostname = hostname.strip()
+
+    image = funktion[0]["image"]
+    image = image.strip()
+
+
+
+    assert hostname == "test_2"
+    assert image == "test-CRUD"
