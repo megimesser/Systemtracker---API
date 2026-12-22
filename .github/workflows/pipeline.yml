@@ -112,7 +112,7 @@ jobs:
   deploy_job:
     #needs: 
     # Welche Aktion
-    if: github.event_name == 'push' && github.ref == 'refs/head/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: self-hosted
     steps: 
       - uses: actions/checkout@v4
