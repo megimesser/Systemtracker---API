@@ -117,8 +117,10 @@ jobs:
     steps: 
       - uses: actions/checkout@v4
       - name: Vault-Password bereitstellen
+        env:
+          VAULT_PASSWORD: ${{ secrets.VAULT_PASSWORD }}
         run: |
-          echo "${{ secrets.VAULT_PASSWORD }}" > ~/.ansible_vault_pass
+          printf '%s' "$VAULT_PASSWORD" > ~/.ansible_vault_pass
           chmod 600 ~/.ansible_vault_pass
       - name: Deploy
         working-directory: ansible
