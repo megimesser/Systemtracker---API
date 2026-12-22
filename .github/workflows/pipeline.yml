@@ -122,6 +122,7 @@ jobs:
           VAULT_PASSWORD: ${{ secrets.VAULT_PASSWORD }}
         run: |
           printf '%s' "$VAULT_PASSWORD" > ~/.ansible_vault_pass
+          wc -c < ~/.ansible_vault_pass
           chmod 600 ~/.ansible_vault_pass
       - name: Deploy
         working-directory: ansible
