@@ -1,9 +1,4 @@
-from Datenbank.db import DATABASE_URL, engine, verbindungs_test, SessionLocal, get_db
-import os
-import pytest
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from Datenbank.db import Base
+from Datenbank.db import DATABASE_URL, verbindungs_test
 
 
 def test_db_sessionmaker(test_db):

@@ -1,8 +1,6 @@
 import pytest
-from Datenbank.db import DATABASE_URL, engine, verbindungs_test, SessionLocal, get_db, Base
+from Datenbank.db import engine, Base
 from Fast.api import get_connection
-from psycopg2 import sql
-from psycopg2.extras import RealDictCursor
 
 """g
 export DB_BIND_IP=127.0.0.1

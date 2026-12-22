@@ -1,8 +1,6 @@
 from Systemtracker.systemabfrage import systemabruf, systemabruf_pipe
 from types import SimpleNamespace
 from config import DISK_DATA, CPU_DATA
-import Systemtracker.systemabfrage as sa
-import subprocess
 
 def test_beispiel():
     eingabe = [1, 2, 3]          # Arrange: Daten vorbereiten
@@ -97,24 +95,3 @@ def test_pipe_ausgabe_landet_beim_process_cpu(monkeypatch):
     systemabruf_pipe(["ps aux --sort=-%cpu | head -10"])
 
     assert aufrufe == [(["Zeile A", "Zeile B"], CPU_DATA)]
-
-
-
-def test_alle_befehle_werden_ausgefuehrt(monkeypatch):
-    # Arrange
-    def fake_run(befehl, **kwargs):
-        return SimpleNamespace(stdout="Zeile A\n", returncode=0)
-
-    df_aufrufe = []
-    host_aufrufe = []
-
-    monkeypatch.setattr("Systemtracker.systemabfrage.subprocess.run", fake_run)
-    monkeypatch.setattr(___, lambda lines, pfad: df_aufrufe.append(pfad))
-    monkeypatch.setattr(___, lambda lines, pfad: host_aufrufe.append(pfad))
-
-    # Act
-    systemabruf(___)                 # zwei Befehle in der Liste
-
-    # Assert
-    assert len(df_aufrufe) == ___
-    assert len(host_aufrufe) == ___

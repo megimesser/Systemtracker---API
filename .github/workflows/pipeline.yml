@@ -106,3 +106,23 @@ jobs:
       # - name: Aufräumen
       #   if: always()
       #   run: docker compose down -v
+
+
+  deploy_job:
+    #needs: 
+    # Welche Aktion
+    if: github.event_name == 'push' && github.ref == 'refs/head/main'
+    runs-on: self-hosted
+    steps: 
+      - uses: actions/checkout@v4
+      - name: Vault-Password bereitstellen
+        run: |
+          echo "${{ secrets.VAULT_PASSWORD }}" > ~/.ansible_vault_pass
+          chmod 600 ~/.ansible_vault_pass
+      - name: Deploy
+        working-directory: ansible
+        run: ansible-playbook site.yml
+      - name: Vault-Passwort entfernen
+        if: always()
+        run: rm -f ~/.ansible_vault_pass
+
