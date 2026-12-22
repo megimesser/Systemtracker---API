@@ -27,6 +27,7 @@ def test_abruf_dt(test_db, abruf_dt):
     speichere_positionen_docker(counter,opener(docker),lade_hostname(hostname))
 
     funktion = abruf_dt()
+    print(abruf_dt)
 
 
     hostname = funktion[0]["hostname"]
@@ -34,8 +35,9 @@ def test_abruf_dt(test_db, abruf_dt):
 
     image = funktion[0]["image"]
     image = image.strip()
+    print(image)
 
 
 
     assert hostname == "test_2"
-    assert image == "test-CRUD"
+    assert image == "postgres:17"

@@ -1,6 +1,6 @@
 [
     {
-        "image": "test-CRUD",
+        "image": "postgres:17",
         "container": "database",
         "runtime": "2 days ago",
         "status": "Up 2 days",
