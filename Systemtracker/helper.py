@@ -8,6 +8,7 @@ def df(lines,path):
 
     for line in lines[1:]:
         parts = line.split()
+        #print(parts)
 
         entries.append({
             "filesystem": parts[0],

@@ -14,12 +14,15 @@ def test_df_parser(read_in,data_delivery):
     lines = read_in("df_beispiel.txt")
     teststring = lines[0].lower()
     strippart = teststring[0:10]
+    print(f" Dies ist der strippart: {strippart}")
     
     
     daten = data_delivery("df_json",df,lines)
 
     strippart_2 = list(daten[0])[0]
     strippart_2 = str(strippart_2)
+    print(f" Dies ist der strippart_2: {strippart_2}")
+    print("test strippart_2")
 
 
     assert strippart == strippart_2    # Assert: du kennst die Datei, also weißt du exakt, was rauskommen muss

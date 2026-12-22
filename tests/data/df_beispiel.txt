@@ -14,4 +14,3 @@ map auto_home                                0Bi     0Bi     0Bi   100%       0 
 /dev/disk3s3                               926Gi    16Gi   409Gi     4%    459k  4.3G    0%   /System/Volumes/Update/mnt1
 /Volumes/Google Chrome/Google Chrome.app   1.4Gi   718Mi   760Mi    49%     707  4.3G    0%   /private/var/folders/_f/tf9xyfhs0tzcx0zq5ht6h0400000gn/T/AppTranslocation/0ABDB28A-3F34-478E-B07E-985DA3903CCC
 /Applications/Visual Studio Code.app       926Gi   482Gi   409Gi    55%    2.6M  4.3G    0%   /private/var/folders/_f/tf9xyfhs0tzcx0zq5ht6h0400000gn/T/AppTranslocation/7410EFF1-93EF-4638-B381-B78EF492B6EA
-test
