@@ -126,7 +126,7 @@ jobs:
           chmod 600 ~/.ansible_vault_pass
       - name: Deploy
         working-directory: ansible
-        run: ansible-playbook site.yml
+        run: ansible-playbook site.yml -e env_quelle=/opt/systemtracker/src/.env
       - name: Vault-Passwort entfernen
         if: always()
         run: rm -f ~/.ansible_vault_pass
