@@ -110,7 +110,7 @@ jobs:
 
 
   deploy_job:
-    environment: production      # der Name deines Environments
+    #environment: production      # der Name deines Environments
     #needs: 
     # Welche Aktion
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
