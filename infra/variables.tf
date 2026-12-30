@@ -1,7 +1,8 @@
 variable "prefix" {
   type    = string
-  default = "systemtracker"
+  default = "homelab"
 }
+
 
 variable "location" {
   type    = string
@@ -10,7 +11,7 @@ variable "location" {
 
 variable "vm_size" {
   type    = string
-  default = "Standard_B2ts_v2"
+  default = "Standard_D2alds_v6"
 }
 
 variable "admin_username" {
