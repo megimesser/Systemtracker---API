@@ -69,7 +69,7 @@ jobs:
 
   integration:
     runs-on: ubuntu-latest
-    #needs: test
+    needs: health-check
     env:
       DATABASE_USER: test
       DATABASE_PW: test
@@ -110,28 +110,91 @@ jobs:
       #   if: always()
       #   run: docker compose down -v
   
-  #infrastruktur:
+  infrastruktur:
+      if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+      runs-on: self-hosted
+      env: &tf_env
+        ARM_CLIENT_ID: ${{ secrets.ARM_CLIENT_ID }}
+        ARM_CLIENT_SECRET: ${{ secrets.ARM_CLIENT_SECRET }}
+        ARM_TENANT_ID: ${{ secrets.ARM_TENANT_ID }}
+        ARM_SUBSCRIPTION_ID: ${{ secrets.ARM_SUBSCRIPTION_ID }}
+        TF_VAR_ssh_public_key_path: /home/maximilian/.ssh/thinkcenter.pub
+        TF_IN_AUTOMATION: "true"
+      defaults:
+        run:
+          working-directory: infra
+      steps:
+        - uses: actions/checkout@v4
+        - uses: hashicorp/setup-terraform@v3
+          with:
+            terraform_wrapper: false
+        - name: Aktuelle öffentliche IP für SSH-Regel
+          run: echo "TF_VAR_allowed_ssh_cidr=$(curl -4 -s https://ifconfig.me)/32" >> "$GITHUB_ENV"
+        - run: terraform init -input=false -backend-config=backend.hcl
+        - run: terraform fmt -check
+        - run: terraform validate
+        - run: terraform plan -input=false
+        
 
 
+  # deploy_job:
+  #   #environment: production      # der Name deines Environments
+  #   needs: infrastruktur
+  #   # Welche Aktion
+  #   if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+  #   runs-on: self-hosted
+  #   steps: 
+  #     - uses: actions/checkout@v4
+  #     - name: Vault-Password bereitstellen
+  #       env:
+  #         VAULT_PASSWORD: ${{ secrets.ANSIBLE_VAULT_PASSWORD }}
+  #       run: |
+  #         printf '%s' "$VAULT_PASSWORD" > ~/.ansible_vault_pass
+  #         wc -c < ~/.ansible_vault_pass
+  #         chmod 600 ~/.ansible_vault_pass
+  #     - name: Deploy
+  #       working-directory: ansible
+  #       run: ansible-playbook site.yml -e env_quelle=/opt/systemtracker/src/.env
+  #     - name: Vault-Passwort entfernen
+  #       if: always()
+  #       run: rm -f ~/.ansible_vault_pass
+
+
+  # Läuft bei Push auf main: erst Infrastruktur, dann Konfiguration
   deploy_job:
-    #environment: production      # der Name deines Environments
-    #needs: 
-    # Welche Aktion
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [health-check, integration]
     runs-on: self-hosted
-    steps: 
+    concurrency: deploy   # nie zwei Deploys gleichzeitig
+    env: *tf_env
+    steps:
       - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Aktuelle öffentliche IP für SSH-Regel
+        run: echo "TF_VAR_allowed_ssh_cidr=$(curl -4 -s https://ifconfig.me)/32" >> "$GITHUB_ENV"
+
+      - name: Terraform init
+        working-directory: infra
+        run: terraform init -input=false -backend-config=backend.hcl
+
+      - name: Terraform apply
+        working-directory: infra
+        run: terraform apply -input=false -auto-approve
+
       - name: Vault-Password bereitstellen
         env:
           VAULT_PASSWORD: ${{ secrets.ANSIBLE_VAULT_PASSWORD }}
         run: |
           printf '%s' "$VAULT_PASSWORD" > ~/.ansible_vault_pass
-          wc -c < ~/.ansible_vault_pass
           chmod 600 ~/.ansible_vault_pass
+
       - name: Deploy
         working-directory: ansible
         run: ansible-playbook site.yml -e env_quelle=/opt/systemtracker/src/.env
+
       - name: Vault-Passwort entfernen
         if: always()
         run: rm -f ~/.ansible_vault_pass
-

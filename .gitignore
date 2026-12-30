@@ -27,3 +27,6 @@ crash.log
 
 # Sonstiges
 /Systemtracker.test.py
+
+# Von Terraform erzeugt
+ansible/inventory/azure.ini
