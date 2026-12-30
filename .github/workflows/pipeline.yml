@@ -61,7 +61,9 @@ jobs:
       
      # - name: Health Check ausführen
       #  run: python pipeline.py --strict
-      
+  
+  
+
     
 
 
@@ -107,6 +109,8 @@ jobs:
       # - name: Aufräumen
       #   if: always()
       #   run: docker compose down -v
+  
+  #infrastruktur:
 
 
   deploy_job:
