@@ -15,7 +15,7 @@
       ansible.builtin.file:
         path: "{{ app_dir }}/src"
         state: directory
-        owner: "{{ app_user }}"
+        #owner: "{{ app_user }}"
         mode: "0755"
 
     - name: Code auf den Server kopieren und entpacken
