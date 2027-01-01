@@ -1,3 +1,14 @@
 #SPDX-License-Identifier: MIT-0
 ---
+#nginx
+nginx_src: files/nginx/nginx.conf
+nginx_dest: /etc/nginx/sites-available/nginx.conf
+
+nginx_port: 80
+nginx_server_name: "_"
+nginx_enable_docs: false
+
+nginx_locations:
+  - path: /dashboard
+    upstream: 127.0.0.1:8000
 # defaults file for roles/nginx
