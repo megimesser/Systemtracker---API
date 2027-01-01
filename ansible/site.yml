@@ -1,19 +1,20 @@
 ---
 - name: Webserver erstellen
-  hosts: raspi-2
+  hosts: raspi-2:azure-vm
   become: true
   roles:
     - nginx
+    
   
 - name: Basis - Einrichtung
-  hosts: homelab
+  hosts: homelab:azure-vm
   become: true
   gather_facts: true
   roles:
     - common
 
 - name: Code ausliefern
-  hosts: homelab
+  hosts: homelab:azure-vm
   become: true
   roles:
     - role: code_deploy
@@ -22,7 +23,7 @@
 
 
 - name: App-Grundlage (venv)
-  hosts: db:collectors
+  hosts: db:collectors:azure-vm
   become: true
   roles:
     - role: app_base
