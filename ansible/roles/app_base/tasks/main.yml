@@ -1,15 +1,24 @@
 #SPDX-License-Identifier: MIT-0
 ---
 
-- name: Welche Variable gewinnt?
-  ansible.builtin.debug:
-    msg: "{{ begruessung }}"
-
 - name: Create Python virtual environment
   ansible.builtin.command:
     cmd: python3 -m venv .venv
     chdir: "{{ code_base }}"
     creates: "{{  code_base }}/.venv/bin/activate"
+  when: ansible_facts['os_family'] in ["Debian", "RedHat"]
+
+  - name: Create Python virtual environment
+  ansible.builtin.command:
+    cmd: apt install python3.12-venv
+    chdir: "{{ code_base }}"
+    creates: "{{  code_base }}/.venv/bin/activate"
+  when: ansible_facts['os_family'] == "Ubuntu"
+
+
+
+
+
 
 
 #- name: Installiere pip
