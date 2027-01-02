@@ -8,16 +8,12 @@
     creates: "{{  code_base }}/.venv/bin/activate"
   when: ansible_facts['os_family'] in ["Debian", "RedHat"]
 
-  - name: Create Python virtual environment
+- name: Create Python virtual environment
   ansible.builtin.command:
     cmd: apt install python3.12-venv
     chdir: "{{ code_base }}"
     creates: "{{  code_base }}/.venv/bin/activate"
   when: ansible_facts['os_family'] == "Ubuntu"
-
-
-
-
 
 
 
