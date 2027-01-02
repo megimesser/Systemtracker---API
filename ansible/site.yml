@@ -2,6 +2,13 @@
 - name: Webserver erstellen
   hosts: raspi-2:azure-vm
   become: true
+  gather_facts: false
+  pre_tasks:
+    - name: Warten, bis die VM per SSH erreichbar ist
+      ansible.builtin.wait_for_connection:
+        timeout: 120
+    - name: Facts sammeln
+      ansible.builtin.setup:
   roles:
     - nginx
     
